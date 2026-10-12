@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="在原文、地图、人物关系与时间轴之间，重新读懂水浒。第三回场景07—10纯前端互动样例。">
+  <title>水浒读图 · 第三回</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#read/07" aria-label="水浒读图，返回伴读"><span class="seal">水<br>浒</span><span class="brand-name">水浒读图<small>读其文 · 观其境</small></span></a>
+    <nav aria-label="主导航"><button id="nav-read" class="nav-link active">伴读</button><button id="nav-explore" class="nav-link">探索</button><button id="nav-notes" class="nav-link">我的笔记 <span id="note-count">0</span></button></nav>
+    <span class="edition">百回本 <span>／</span> 第三回样例</span>
+  </header>
+  <main>
+    <section class="chapter-heading" id="chapter-heading">
+      <div><p class="eyebrow">第三回 <span>CHAPTER III</span></p><h1>史大郎夜走华阴县<span>鲁提辖拳打镇关西</span></h1></div>
+      <div class="chapter-meta"><span class="tiny-seal">义</span><p>从一场相遇，读懂人物与世事。<small>本次试读：赠银相助 → 肉铺索肉</small></p></div>
+    </section>
+    <section class="explore-heading" id="explore-heading" hidden>
+      <p class="eyebrow">循着人物与地点，重读水浒</p><h1>一段原文，<span>三个看见故事的角度。</span></h1>
+      <p>从人物、地点或事件进入，再回到原文。本次开放第三回的四个连续场景。</p>
+      <div class="filter-row" aria-label="按人物筛选"><button class="chip active" data-filter="all">所有场景</button><button class="chip" data-filter="lu">鲁达</button><button class="chip" data-filter="shi">史进</button><button class="chip" data-filter="jin">金氏父女</button><button class="chip" data-filter="zheng">郑屠</button></div>
+    </section>
+    <div class="workspace" id="workspace">
+      <section class="reader paper-panel" id="reader" aria-label="原文阅读">
+        <div class="reader-toolbar"><button id="toc-button" class="quiet-button" aria-label="打开场景目录"></button><span>原文 · 第三回</span><div class="toolbar-actions"><button id="font-minus" aria-label="减小字号">A−</button><button id="font-plus" aria-label="增大字号">A＋</button><button id="add-note" class="quiet-button" aria-label="为当前场景写笔记"></button></div></div>
+        <div class="toc" id="toc" hidden></div>
+        <div class="reader-scroll" id="reader-scroll" tabindex="0"><div class="scene-heading"><span id="reader-scene-number"></span><h2 id="reader-scene-title"></h2><p id="reader-scene-subtitle"></p></div><article id="prose" class="prose"></article><div class="end-mark">◆</div><p class="reader-end" id="reader-end"></p></div>
+        <div class="reader-footer"><button id="prev-scene" class="text-button">← 上一场景</button><div class="reading-progress"><span id="read-position"></span><div class="progress-track"><span id="read-progress-bar"></span></div></div><button id="next-scene" class="text-button">下一场景 →</button></div>
+        <div id="selection-toolbar" class="selection-toolbar" hidden><button id="highlight-selection">划线</button><button id="note-selection">划线并笔记</button></div>
+      </section>
+      <section class="explore-list paper-panel" id="explore-list" hidden aria-label="探索场景"><p class="eyebrow">第三回 · 渭州</p><h2>义助金氏父女</h2><p class="explore-description">十五两盘缠，两个时辰的等待。沿着四个场景，看鲁达如何先救人，再面对郑屠。</p><div id="explore-cards"></div><p class="footnote">此处为第三回的局部探索样例；全书人物与行踪将在后续扩展。</p></section>
+      <section class="companion" aria-label="地图、人物图和时间轴">
+        <div class="companion-toolbar"><div><span class="live-dot"></span><span id="focus-label">跟随阅读</span><strong id="focus-scene"></strong></div><div class="scope-select"><label for="scope">范围</label><select id="scope"><option value="current">当前场景</option><option value="cumulative">截至此处</option><option value="all">样例全览</option></select></div></div>
+        <div class="focus-actions" id="focus-actions" hidden><span>探索不会改变阅读进度</span><button id="return-reading">返回伴读</button><button id="read-focused">读此场景 ↗</button></div>
+        <div class="visual-grid">
+          <section class="map-panel paper-panel"><div class="panel-heading"><h2><span class="panel-number">01</span> 地图</h2><span>人物身在何处</span></div><div class="map-controls"><button id="map-minus" aria-label="缩小地图">−</button><button id="map-reset" aria-label="复位地图">⌖</button><button id="map-plus" aria-label="放大地图">＋</button></div><div class="map-stage" id="map-stage"><svg id="map-svg" viewBox="0 0 600 340" role="group" aria-label="渭州城内场景示意图"></svg></div><div class="map-legend"><span><i class="dot red"></i>当前地点</span><span><i class="line dashed"></i>行踪示意</span><span>城内示意 · 非历史测绘</span></div></section>
+          <section class="graph-panel paper-panel"><div class="panel-heading"><h2><span class="panel-number">02</span> 人物</h2><span>人与人如何相连</span></div><svg id="graph-svg" viewBox="0 0 400 290" role="group" aria-label="当前场景的人物关系图"></svg><div class="graph-legend"><span><i class="dot green"></i>现场人物</span><span><i class="circle dashed"></i>关联人物</span><span>点连线可查看依据</span></div></section>
+          <section class="timeline-panel paper-panel"><div class="panel-heading"><h2><span class="panel-number">03</span> 时间轴</h2><span>依原著叙述顺序</span></div><div id="timeline" class="timeline"></div><div class="timeline-bottom"><span id="time-detail"></span><span>时间间隔不按比例绘制</span></div></section>
+        </div>
+        <div class="insight"><span class="insight-symbol">注</span><p id="insight-text"></p><button id="insight-source">读原文 ↗</button></div>
+      </section>
+    </div>
+    <footer class="site-footer"><p>一回一境，一人一线。<span>水浒读图 · 互动阅读样例</span></p><a id="source-link" target="_blank" rel="noopener">原文来源：维基文库 ↗</a></footer>
+  </main>
+  <dialog id="detail-dialog"><form method="dialog"><button class="dialog-close" aria-label="关闭详情">×</button></form><p class="eyebrow" id="detail-type"></p><h2 id="detail-title"></h2><div id="detail-body"></div><div class="dialog-actions" id="detail-actions"></div></dialog>
+  <dialog id="notes-dialog"><form method="dialog"><button class="dialog-close" aria-label="关闭笔记">×</button></form><p class="eyebrow">留下一点自己的理解</p><h2>我的笔记</h2><div id="notes-content"></div><div class="dialog-actions"><button id="export-notes" class="primary-button">导出笔记</button></div></dialog>
+  <dialog id="write-dialog"><form method="dialog"><button class="dialog-close" aria-label="关闭笔记编辑">×</button></form><p class="eyebrow" id="write-context"></p><h2>记一笔</h2><blockquote id="write-quote" hidden></blockquote><label for="note-text">你的想法</label><textarea id="note-text" rows="5" placeholder="这处人物行动、关系或细节，让你想到什么？"></textarea><div class="dialog-actions"><span>保存在当前浏览器</span><button id="save-note" class="primary-button">保存笔记</button></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
