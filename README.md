@@ -1,12 +1,14 @@
-# 水浒读图 · 第三回互动样例
+# 水浒读图 · Water Margin Reader
+
+第三回互动阅读样例。
 
 用于验证《水浒传》的正文、地图、人物关系与时间轴并列联动，当前内容为第三回场景 07—10：赠银相助、客店救人、守店拖延、肉铺索肉。
 
 ## 在线阅读
 
-[打开水浒读图](https://wrxpowered.github.io/shuihu-reading/)
+[打开水浒读图](https://wrxpowered.github.io/water-margin-reader/)
 
-项目源码与版本历史维护在 [wrxpowered/shuihu-reading](https://github.com/wrxpowered/shuihu-reading)。初版由 `v0.1.0` 标签固定，原始样例提交 `f0e1050` 保留在历史中。
+项目源码与版本历史维护在 [wrxpowered/water-margin-reader](https://github.com/wrxpowered/water-margin-reader)。初版由 `v0.1.0` 标签固定，原始样例提交 `f0e1050` 保留在历史中。
 
 ## 运行
 
