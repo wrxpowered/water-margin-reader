@@ -2,6 +2,12 @@
 
 用于验证《水浒传》的正文、地图、人物关系与时间轴并列联动，当前内容为第三回场景 07—10：赠银相助、客店救人、守店拖延、肉铺索肉。
 
+## 在线阅读
+
+[打开水浒读图](https://wrxpowered.github.io/shuihu-reading/)
+
+项目源码与版本历史维护在 [wrxpowered/shuihu-reading](https://github.com/wrxpowered/shuihu-reading)。初版由 `v0.1.0` 标签固定，原始样例提交 `f0e1050` 保留在历史中。
+
 ## 运行
 
 纯 HTML、CSS、JavaScript，无构建过程、无业务服务端、无外部依赖。
@@ -31,6 +37,16 @@ python -m http.server 8000 --directory dist
 - `dist/data.js`：人物、地点、四个场景及正文。
 - `dist/app.js`：状态管理、SVG 视图、联动和本地笔记。
 - `docs/prototype.md`：样例设计与后续工作。
+- `.github/workflows/pages.yml`：GitHub Pages 发布流程。
+- `CHANGELOG.md`：版本记录。
+
+## 发布与维护
+
+GitHub Pages 使用 GitHub Actions 发布 `dist/`。推送到 `main` 后，流程先检查 JavaScript 语法和静态入口文件，再自动部署；也可从 Actions 页面手动运行。
+
+后续界面修改更新 `dist/index.html`、`dist/style.css` 和 `dist/app.js`；新增场景主要更新 `dist/data.js`。重要版本应更新 `CHANGELOG.md` 并增加版本标签。
+
+本地浏览记录和笔记仅保存在浏览器内，不提交到仓库。更换站点地址后，浏览器不会自动迁移旧地址下的笔记；已有笔记可先在旧站点导出保存。
 
 ## 文本与地图
 
@@ -45,4 +61,4 @@ https://zh.wikisource.org/w/index.php?title=水滸傳_(100回本)/第003回&oldi
 
 本样例不包含全回、全书数据，也没有完成真实地理地图和完整电子书分页引擎。阅读方式为场景内滚动、场景间切换。划线限定单段，暂未实现跨段划线、导入和跨设备同步。人物图与示意地图使用原生 SVG，尚未确定正式项目的地图和关系图库。
 
-站点预览由 Sites 私有托管；源码可独立迁入用户指定的 GitHub 仓库。
+GitHub Pages 为持续维护与查看的主入口；早期 Sites 私有预览可保留作对照。
