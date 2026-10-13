@@ -44,6 +44,8 @@ python -m http.server 8000 --directory dist
 
 ## 发布与维护
 
+首次启用时，在仓库 Settings → Pages → Build and deployment 中，将 Source 设置为 GitHub Actions。
+
 GitHub Pages 使用 GitHub Actions 发布 `dist/`。推送到 `main` 后，流程先检查 JavaScript 语法和静态入口文件，再自动部署；也可从 Actions 页面手动运行。
 
 后续界面修改更新 `dist/index.html`、`dist/style.css` 和 `dist/app.js`；新增场景主要更新 `dist/data.js`。重要版本应更新 `CHANGELOG.md` 并增加版本标签。
