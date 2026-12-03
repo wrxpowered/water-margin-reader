@@ -29,14 +29,17 @@
     </section>
     <div class="workspace" id="workspace">
       <section class="reader paper-panel" id="reader" aria-label="原文阅读">
-        <div class="reader-toolbar"><button id="toc-button" class="quiet-button" aria-label="打开场景目录"></button><span>原文 · 第三回</span><div class="toolbar-actions"><button id="font-minus" aria-label="减小字号">A−</button><button id="font-plus" aria-label="增大字号">A＋</button><button id="add-note" class="quiet-button" aria-label="为当前场景写笔记"></button></div></div>
+        <div class="reader-toolbar"><button id="toc-button" class="quiet-button" aria-label="打开场景目录"></button><span>原文 · 第三回</span><div class="reader-aux-actions" aria-label="阅读辅助工具"><button type="button" data-aux="map">地图</button><button type="button" data-aux="people">人物</button><button type="button" data-aux="timeline">时间轴</button></div><div class="toolbar-actions"><button id="font-minus" aria-label="减小字号">A−</button><button id="font-plus" aria-label="增大字号">A＋</button><button id="add-note" class="quiet-button" aria-label="为当前场景写笔记"></button></div></div>
         <div class="toc" id="toc" hidden></div>
         <div class="reader-scroll" id="reader-scroll" tabindex="0"><div class="scene-heading"><span id="reader-scene-number"></span><h2 id="reader-scene-title"></h2><p id="reader-scene-subtitle"></p></div><article id="prose" class="prose"></article><div class="end-mark">◆</div><p class="reader-end" id="reader-end"></p></div>
         <div class="reader-footer"><button id="prev-scene" class="text-button">← 上一场景</button><div class="reading-progress"><span id="read-position"></span><div class="progress-track"><span id="read-progress-bar"></span></div></div><button id="next-scene" class="text-button">下一场景 →</button></div>
         <div id="selection-toolbar" class="selection-toolbar" hidden><button id="highlight-selection">划线</button><button id="note-selection">划线并笔记</button></div>
       </section>
       <section class="explore-list paper-panel" id="explore-list" hidden aria-label="探索场景"><p class="eyebrow">第三回 · 渭州</p><h2>义助金氏父女</h2><p class="explore-description">十五两盘缠，两个时辰的等待。沿着四个场景，看鲁达如何先救人，再面对郑屠。</p><div id="explore-cards"></div><p class="footnote">此处为第三回的局部探索样例；全书人物与行踪将在后续扩展。</p></section>
-      <section class="companion" aria-label="地图、人物图和时间轴">
+      <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+      <aside class="companion" id="companion-drawer" aria-label="阅读辅助信息" aria-hidden="true">
+        <div class="drawer-heading"><div><p class="eyebrow">阅读辅助</p><h2 id="drawer-title">地图</h2></div><button id="drawer-close" class="drawer-close" aria-label="关闭辅助面板">×</button></div>
+        <div class="drawer-tabs" role="tablist" aria-label="辅助模块"><button type="button" data-drawer-tab="map" class="active" role="tab" aria-selected="true">地图</button><button type="button" data-drawer-tab="people" role="tab" aria-selected="false">人物</button><button type="button" data-drawer-tab="timeline" role="tab" aria-selected="false">时间轴</button></div>
         <div class="companion-toolbar"><div><span class="live-dot"></span><span id="focus-label">跟随阅读</span><strong id="focus-scene"></strong></div><div class="scope-select"><label for="scope">范围</label><select id="scope"><option value="current">当前场景</option><option value="cumulative">截至此处</option><option value="all">样例全览</option></select></div></div>
         <div class="focus-actions" id="focus-actions" hidden><span>探索不会改变阅读进度</span><button id="return-reading">返回伴读</button><button id="read-focused">读此场景 ↗</button></div>
         <div class="visual-grid">
@@ -45,7 +48,7 @@
           <section class="timeline-panel paper-panel"><div class="panel-heading"><h2><span class="panel-number">03</span> 时间轴</h2><span>依原著叙述顺序</span></div><div id="timeline" class="timeline"></div><div class="timeline-bottom"><span id="time-detail"></span><span>时间间隔不按比例绘制</span></div></section>
         </div>
         <div class="insight"><span class="insight-symbol">注</span><p id="insight-text"></p><button id="insight-source">读原文 ↗</button></div>
-      </section>
+      </aside>
     </div>
     <footer class="site-footer"><p>一回一境，一人一线。<span>水浒读图 · 互动阅读样例</span></p><a id="source-link" target="_blank" rel="noopener">原文来源：维基文库 ↗</a></footer>
   </main>
